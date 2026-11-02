@@ -1,6 +1,6 @@
 ARG ARCH_IMAGE=archlinux@sha256:4e77cf2ea5f410e6f8be5abf93ccf17ce2436e87a138c167208356711a405dbd
 FROM ${ARCH_IMAGE} AS builder
-RUN pacman -Syu --noconfirm --needed base-devel git cmake ninja python ca-certificates libx11 libxext alsa-lib libpulse systemd vulkan-headers vulkan-icd-loader && pacman -Scc --noconfirm
+RUN pacman -Syu --noconfirm --needed base-devel git cmake ninja python ca-certificates libx11 libxext libxrandr alsa-lib libpulse systemd vulkan-headers vulkan-icd-loader && pacman -Scc --noconfirm
 RUN useradd --create-home builder
 USER builder
 WORKDIR /home/builder
