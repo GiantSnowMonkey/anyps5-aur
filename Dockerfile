@@ -8,6 +8,7 @@ ARG UPSTREAM_COMMIT
 ARG JOBS=4
 RUN git clone https://github.com/boykopovar/AnyPS5.git source && cd source && git checkout --detach "$UPSTREAM_COMMIT" && test "$(git rev-parse HEAD)" = "$UPSTREAM_COMMIT" && git rev-parse HEAD > /home/builder/upstream-commit.txt
 WORKDIR /home/builder/source
+RUN timeout --kill-after=5s 90s python -u -c 'import faulthandler, runpy, sys; faulthandler.dump_traceback_later(15, repeat=True); sys.argv = ["tools/tests/test_frame_capture_minimize_replay.py", "-v"]; runpy.run_path(sys.argv[0], run_name="__main__")'
 RUN cmake -S . -B build-relinker -G Ninja -DCMAKE_BUILD_TYPE=Release -DANYPS5_RELINKER_ONLY=ON -DBUILD_TESTING=ON && cmake --build build-relinker --parallel "$JOBS" && ctest --test-dir build-relinker --output-on-failure --no-tests=error
 RUN git submodule update --init --recursive
 RUN cmake -S . -B build-full -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_C_COMPILER=gcc -DCMAKE_CXX_COMPILER=g++ -DBUILD_TESTING=ON && cmake --build build-full --parallel "$JOBS" && cmake --build build-full --target libs --parallel "$JOBS" && ctest --test-dir build-full --output-on-failure --no-tests=error
