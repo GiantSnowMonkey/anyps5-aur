@@ -169,7 +169,7 @@ def build(args):
     # The regression environment retains the builder runtime libraries.
     mount = f'type=bind,src={payload / "usr/bin/anyps5-relinker"},dst=/home/builder/source/build-full/core/relinker/relinker,readonly'
     execute(docker + ['run', '--rm', '--mount', mount, '--entrypoint', 'bash', tags['builder'],
-                     '-lc', 'ctest --test-dir /home/builder/source/build-full --output-on-failure --no-tests=error'],
+                     '-lc', 'catatonit -- ctest --test-dir /home/builder/source/build-full --output-on-failure --no-tests=error'],
             log=out / 'packaged-relinker-tests.log')
     clean_script = '''set -e
 pacman -Syu --noconfirm
